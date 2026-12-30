@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recha: train your relative ear</title>
+  <meta name="description" content="A free app that opens in your browser and trains your relative ear in five minutes a day. Try it now: which note is it?">
+  <meta name="theme-color" content="#17233f">
+  <link rel="icon" type="image/svg+xml" href="../img/fennec.svg">
+  <link rel="alternate" hreflang="it" href="https://recha.stratodev.org/">
+  <link rel="alternate" hreflang="en" href="https://recha.stratodev.org/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Recha: train your relative ear">
+  <meta property="og:description" content="A free app that opens in your browser and trains your relative ear in five minutes a day. Try it now: which note is it?">
+  <meta property="og:url" content="https://recha.stratodev.org/en/">
+  <meta property="og:image" content="https://recha.stratodev.org/img/anteprima-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../font/fredoka_600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="try">
+    <header class="wrap">
+      <div class="header">
+        <a class="brand" href="./">Recha</a>
+        <nav class="languages" aria-label="Language"><a href="../" lang="it" hreflang="it" aria-label="Italiano">IT</a><a href="./" aria-current="page" lang="en" aria-label="English">EN</a></nav>
+      </div>
+    </header>
+    <section class="question wrap">
+      <div class="row">
+        <div class="text">
+          <h1>Can you name that note?</h1>
+          <p>Listen: four chords take you home, then a note arrives. Tap the right step.</p>
+        </div>
+        <button class="listen" id="listen" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          <span id="listen-label">Listen</span>
+        </button>
+      </div>
+      <div class="steps" role="group" aria-label="The first five degrees of the scale">
+          <img class="fennec" id="fennec" src="../img/fennec.svg" alt="" width="240" height="240">
+          <img class="fennec" id="fennec-happy" src="../img/fennec-felice.svg" alt="" width="240" height="240" hidden>
+          <button class="step" type="button" aria-label="Step 1, home">1<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4Z"/></svg></button>
+          <button class="step" type="button" aria-label="Step 2">2</button>
+          <button class="step" type="button" aria-label="Step 3">3</button>
+          <button class="step" type="button" aria-label="Step 4">4</button>
+          <button class="step" type="button" aria-label="Step 5">5</button>
+      </div>
+    </section>
+    <div class="feedback" id="feedback">
+      <div class="wrap"><div class="row">
+        <div class="text" role="status">
+          <p class="title" id="feedback-title">One tap is your answer</p>
+          <p class="detail" id="feedback-detail">Before you listen, tap the steps to hear how they sound.</p>
+        </div>
+        <div class="compare" id="compare" hidden>
+          <button id="play-given" type="button">Yours</button>
+          <button id="play-answer" type="button">The right one</button>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="section lesson">
+      <div class="wrap row">
+        <div class="text">
+          <h2>Twelve questions like this, and you’re all set for today</h2>
+          <p>Recha is a free app for training your relative ear. A lesson takes about five minutes: a little review, something new, a few mixed questions.</p>
+          <p>When a new topic comes up, two or three short pages explain it before the exercises, with sounds to listen to. Then the lessons adapt to you: what you know comes back days later, what you miss comes back tomorrow.</p>
+          <p>A score from 0 to 1000 tells you how well trained your ear is, not how much you play. Take a day off and you lose nothing.</p>
+          <div class="buttons">
+            <a class="button" href="../app/">Open in browser</a>
+          </div>
+        </div>
+        <div class="phones">
+          <div class="phone"><img src="../img/teoria-en.webp" width="540" height="1169" alt="A theory page in the app: the major scale on piano keys" loading="lazy"></div>
+          <div class="phone"><img src="../img/progressi-en.webp" width="540" height="1169" alt="The progress page in the app: the score and the days in a row" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section levels">
+      <div class="wrap">
+        <h2>What you learn to hear</h2>
+        <ol>
+          <li><span class="number" aria-hidden="true">1</span><div><h3>Sounds</h3><p>Two sounds: same or different? Does the melody go up or down?</p></div></li>
+          <li><span class="number" aria-hidden="true">2</span><div><h3>Home</h3><p>The note where the music rests, and then the 1, the 3 and the 5.</p></div></li>
+          <li><span class="number" aria-hidden="true">3</span><div><h3>First degrees</h3><p>The first five notes of the scale, a step or a leap, the first rhythms.</p></div></li>
+          <li><span class="number" aria-hidden="true">4</span><div><h3>Major scale</h3><p>All seven notes, and melodies to rebuild.</p></div></li>
+          <li><span class="number" aria-hidden="true">5</span><div><h3>Intervals</h3><p>The distance between two notes, with help from songs you know.</p></div></li>
+          <li><span class="number" aria-hidden="true">6</span><div><h3>Chords</h3><p>Following the bass, putting a progression back in order, naming the role of a note over a chord.</p></div></li>
+          <li><span class="number" aria-hidden="true">7</span><div><h3>Minor and color</h3><p>Major or minor, seventh chords, how a phrase ends.</p></div></li>
+          <li><span class="number" aria-hidden="true">8</span><div><h3>Real music</h3><p>Writing down part of a famous melody in numbers.</p></div></li>
+        </ol>
+        <h3 class="more">Plus four optional paths</h3>
+        <ul class="paths">
+          <li><h4>Rhythm</h4><p>Rests, fast notes and syncopation, then 3/4 and 6/8.</p></li>
+          <li><h4>Inner ear</h4><p>Sing a degree, hear whether a note is in tune, carry a melody on in your head.</p></li>
+          <li><h4>Chord loops</h4><p>The loops behind so many songs: recognize them and write them down.</p></li>
+          <li><h4>Guitar</h4><p>The blues and the modes, with notes to find on the fretboard.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="download">
+      <div class="wrap row">
+        <div class="text">
+          <h2>Free today, free forever</h2>
+          <p>It opens in the browser on your phone or computer and, after the first time, works offline too. On a phone you can add it to the Home Screen: from Safari on iPhone, from Chrome on Android. No account needed.</p>
+        </div>
+        <div class="buttons">
+          <a class="button" href="../app/">Open in browser</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Recha, for training your relative ear</span>
+    <span>Piano: Salamander Grand Piano by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, samples shortened and tuned</span>
+    <span>Anonymous statistics with <a href="https://umami.is">Umami</a>, no cookies: how many people come by and which lessons they take, never answers or progress. Umami uses the IP address to tell visits apart and work out the rough location, but doesn’t store it with the statistics. You can turn them off, for this page too, in the app’s Settings.</span>
+  </footer>
+  <script src="../js/prova.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="2a7e3ef3-5537-4365-923f-dcd58716f8ae" data-domains="recha.stratodev.org,matteo.barbieri.xyz" data-exclude-search="true"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <title>Recha</title>
+    <meta name="description" content="Allena l'orecchio relativo, cinque minuti al giorno.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#F2F5FC">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Recha">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="fennec.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icone/apple-180.png">
+    <script>
+        // Il tema scelto nell'app, o quello del telefono: si applica subito, prima che l'app sia pronta.
+        globalThis.tema = {
+            setDark(dark) {
+                document.documentElement.classList.toggle("scuro", dark);
+                document.querySelector("meta[name=theme-color]").content = dark ? "#0F172B" : "#F2F5FC";
+            },
+        };
+        {
+            let choice = null;
+            try { choice = localStorage.getItem("recha.aspetto"); } catch {}
+            tema.setDark(choice === "DARK" || choice !== "LIGHT" && matchMedia("(prefers-color-scheme: dark)").matches);
+        }
+    </script>
+    <style>
+        html { color-scheme: light; }
+        html.scuro { color-scheme: dark; }
+        html.scuro, html.scuro body { background: #0F172B; }
+        html.scuro #attesa { background: #0F172B; color: #A6B2CE; }
+        html, body { margin: 0; height: 100%; overflow: hidden; background: #F2F5FC; overscroll-behavior: none; }
+        /* Da qui il programma legge lo spazio della barra in fondo allo schermo. */
+        html { padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; }
+        body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        /* Su uno schermo largo l'app resta grande come su un telefono. */
+        #app { position: fixed; top: env(safe-area-inset-top); bottom: 0; left: 50%; translate: -50%; width: min(100%, 480px); touch-action: none; }
+        /* Copre l'app, che resta bianca finché non ha i caratteri per disegnarsi. */
+        #attesa { position: fixed; inset: 0; background: #F2F5FC; display: grid; place-content: center; justify-items: center; font: 17px system-ui, sans-serif; color: #55607A; text-align: center; padding: 24px; }
+        #attesa img { width: 180px; height: 180px; }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    <div id="attesa"><img src="fennec.svg" alt=""><p id="messaggio" role="status"></p></div>
+    <script>
+        const italian = (navigator.languages || []).find((l) => /^(it|en)/.test(l))?.startsWith("it");
+        document.documentElement.lang = italian ? "it" : "en";
+        const message = document.getElementById("messaggio");
+        message.textContent = italian ? "Un momento…" : "One moment…";
+        const failed = () => {
+            if (document.getElementById("attesa")) message.textContent = italian
+                ? "Recha non si è aperta. Controlla la connessione e riprova; serve un browser aggiornato."
+                : "Recha didn’t open. Check your connection and try again; you need an up-to-date browser.";
+        };
+        addEventListener("error", failed, true);
+        addEventListener("unhandledrejection", failed);
+        if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    </script>
+    <script src="ponte.js"></script>
+    <script src="recha.js"></script>
+</body>
+</html>

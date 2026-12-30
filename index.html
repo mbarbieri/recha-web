@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recha: allena l’orecchio relativo</title>
+  <meta name="description" content="Un’app gratuita che si apre nel browser e allena l’orecchio relativo in cinque minuti al giorno. Prova subito: che nota è?">
+  <meta name="theme-color" content="#17233f">
+  <link rel="icon" type="image/svg+xml" href="img/fennec.svg">
+  <link rel="alternate" hreflang="it" href="https://recha.stratodev.org/">
+  <link rel="alternate" hreflang="en" href="https://recha.stratodev.org/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Recha: allena l’orecchio relativo">
+  <meta property="og:description" content="Un’app gratuita che si apre nel browser e allena l’orecchio relativo in cinque minuti al giorno. Prova subito: che nota è?">
+  <meta property="og:url" content="https://recha.stratodev.org/">
+  <meta property="og:image" content="https://recha.stratodev.org/img/anteprima-it.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="font/fredoka_600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="try">
+    <header class="wrap">
+      <div class="header">
+        <a class="brand" href="./">Recha</a>
+        <nav class="languages" aria-label="Lingua"><a href="./" aria-current="page" lang="it" aria-label="Italiano">IT</a><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a></nav>
+      </div>
+    </header>
+    <section class="question wrap">
+      <div class="row">
+        <div class="text">
+          <h1>Sai dire che nota è?</h1>
+          <p>Ascolta: quattro accordi ti portano a casa, poi arriva una nota. Tocca il numero giusto.</p>
+        </div>
+        <button class="listen" id="listen" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          <span id="listen-label">Ascolta</span>
+        </button>
+      </div>
+      <div class="steps" role="group" aria-label="I primi cinque gradi della scala">
+          <img class="fennec" id="fennec" src="img/fennec.svg" alt="" width="240" height="240">
+          <img class="fennec" id="fennec-happy" src="img/fennec-felice.svg" alt="" width="240" height="240" hidden>
+          <button class="step" type="button" aria-label="Numero 1, nota di casa">1<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9H4Z"/></svg></button>
+          <button class="step" type="button" aria-label="Numero 2">2</button>
+          <button class="step" type="button" aria-label="Numero 3">3</button>
+          <button class="step" type="button" aria-label="Numero 4">4</button>
+          <button class="step" type="button" aria-label="Numero 5">5</button>
+      </div>
+    </section>
+    <div class="feedback" id="feedback">
+      <div class="wrap"><div class="row">
+        <div class="text" role="status">
+          <p class="title" id="feedback-title">Un tocco vale come risposta</p>
+          <p class="detail" id="feedback-detail">Prima di ascoltare puoi toccare i numeri, per sentire come suonano.</p>
+        </div>
+        <div class="compare" id="compare" hidden>
+          <button id="play-given" type="button">La tua</button>
+          <button id="play-answer" type="button">Quella giusta</button>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="section lesson">
+      <div class="wrap row">
+        <div class="text">
+          <h2>Dodici domande così, e per oggi sei a posto</h2>
+          <p>Recha è un’app gratuita per allenare l’orecchio relativo. Una lezione dura circa cinque minuti: un po’ di ripasso, una cosa nuova, qualche domanda mista.</p>
+          <p>Quando arriva un argomento nuovo, prima degli esercizi trovi due o tre pagine brevi che lo spiegano, con i suoni da ascoltare. Poi le lezioni si adattano a te: quello che sai torna dopo giorni, quello che sbagli torna domani.</p>
+          <p>Un punteggio da 0 a 1000 dice quanto è allenato il tuo orecchio, non quanto giochi. Se ti riposi un giorno non perdi niente.</p>
+          <div class="buttons">
+            <a class="button" href="app/">Apri sul browser</a>
+          </div>
+        </div>
+        <div class="phones">
+          <div class="phone"><img src="img/teoria-it.webp" width="540" height="1169" alt="Una pagina di teoria nell’app: la scala maggiore sui tasti del pianoforte" loading="lazy"></div>
+          <div class="phone"><img src="img/progressi-it.webp" width="540" height="1169" alt="La pagina dei progressi nell’app: il punteggio e i giorni di fila" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section levels">
+      <div class="wrap">
+        <h2>Che cosa impari a sentire</h2>
+        <ol>
+          <li><span class="number" aria-hidden="true">1</span><div><h3>Suoni</h3><p>Due suoni: uguali o diversi? La melodia sale o scende?</p></div></li>
+          <li><span class="number" aria-hidden="true">2</span><div><h3>La nota di casa</h3><p>Quella su cui la musica riposa, e poi l’1, il 3 e il 5.</p></div></li>
+          <li><span class="number" aria-hidden="true">3</span><div><h3>Primi gradi</h3><p>Le prime cinque note della scala, un passo o un salto, i primi ritmi.</p></div></li>
+          <li><span class="number" aria-hidden="true">4</span><div><h3>Scala maggiore</h3><p>Tutte e sette le note, e melodie da ricostruire.</p></div></li>
+          <li><span class="number" aria-hidden="true">5</span><div><h3>Intervalli</h3><p>La distanza tra due note, con l’aiuto di canzoni che conosci.</p></div></li>
+          <li><span class="number" aria-hidden="true">6</span><div><h3>Accordi</h3><p>Seguire il basso, rimettere in fila un giro, dare un ruolo alla nota che ci sta sopra.</p></div></li>
+          <li><span class="number" aria-hidden="true">7</span><div><h3>Minore e colori</h3><p>Maggiore o minore, accordi di settima, come finisce una frase.</p></div></li>
+          <li><span class="number" aria-hidden="true">8</span><div><h3>Musica vera</h3><p>Scrivere con i numeri un pezzo di una melodia celebre.</p></div></li>
+        </ol>
+        <h3 class="more">E quattro percorsi facoltativi</h3>
+        <ul class="paths">
+          <li><h4>Ritmo</h4><p>Pause, note veloci e sincopi, poi il 3/4 e il 6/8.</p></li>
+          <li><h4>Orecchio interiore</h4><p>Cantare un grado, sentire se una nota è intonata, continuare una melodia nella testa.</p></li>
+          <li><h4>Giri di accordi</h4><p>I giri che stanno sotto tante canzoni: riconoscerli e scriverli.</p></li>
+          <li><h4>Chitarra</h4><p>Il blues e i modi, con le note da trovare sulla tastiera.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="download">
+      <div class="wrap row">
+        <div class="text">
+          <h2>Gratis oggi, gratis sempre</h2>
+          <p>Si apre nel browser del telefono o del computer e, dopo la prima volta, funziona anche senza rete. Sul telefono puoi aggiungerla alla schermata Home: su iPhone da Safari, su Android da Chrome. Non serve un account.</p>
+        </div>
+        <div class="buttons">
+          <a class="button" href="app/">Apri sul browser</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Recha, per allenare l’orecchio relativo</span>
+    <span>Pianoforte: Salamander Grand Piano di Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/deed.it">CC BY 3.0</a>, campioni accorciati e accordati</span>
+    <span>Statistiche anonime con <a href="https://umami.is">Umami</a>, senza cookie: quante persone passano di qui e quali lezioni fanno, mai risposte o progressi. Umami usa l’indirizzo IP per distinguere le visite e ricavare la zona, ma non lo conserva tra le statistiche. Si spengono, anche per questa pagina, dalle Impostazioni dell’app.</span>
+  </footer>
+  <script src="js/prova.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="2a7e3ef3-5537-4365-923f-dcd58716f8ae" data-domains="recha.stratodev.org,matteo.barbieri.xyz" data-exclude-search="true"></script>
+</body>
+</html>
