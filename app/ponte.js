@@ -60,8 +60,22 @@ globalThis.ponte = (() => {
         return context;
     }
 
-    // Il browser lascia suonare solo dopo un tocco, e su iPhone può sospendere l'audio dopo una telefonata.
-    const wake = () => { if (audio().state !== "running") context.resume().catch(() => {}); };
+    // Dopo una telefonata o un passaggio in secondo piano, su iPhone l'audio può restare muto per sempre: resume() non risponde,
+    // oppure lo stato è «running» ma non si sente niente (WebKit 263627, 281566, 291892). Ripararlo non è affidabile:
+    // si butta via, e al tocco o al suono successivo audio() ne crea uno nuovo.
+    function discard() {
+        if (!context) return;
+        const old = context;
+        context = null;
+        current = null;
+        old.close().catch(() => {});
+    }
+
+    // Il browser lascia suonare solo dopo un tocco. «interrupted» è lo stato di Safari durante e dopo una telefonata.
+    const wake = () => {
+        if (context?.state === "interrupted") discard();
+        if (audio().state !== "running") context.resume().catch(() => {});
+    };
     for (const event of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) addEventListener(event, wake, true);
 
     async function load(path) {
@@ -223,8 +237,8 @@ globalThis.ponte = (() => {
                 current.last = now;
                 current.moved = performance.now();
             } else if (performance.now() - current.moved > 3000) {
-                // Se l'uscita audio si blocca non si resta in attesa per sempre.
-                stop();
+                // Se l'uscita audio si blocca non si resta in attesa per sempre, e il prossimo suono ne usa una nuova.
+                discard();
                 return -1;
             }
             return Math.max(0, now - current.start - (context.outputLatency || context.baseLatency || 0));
@@ -290,7 +304,11 @@ globalThis.ponte = (() => {
         setDark: (dark) => globalThis.tema.setDark(dark),
         uptimeMillis: () => performance.now(),
         onVisible(changed) {
-            document.addEventListener("visibilitychange", () => changed(!document.hidden));
+            document.addEventListener("visibilitychange", () => {
+                // In secondo piano non suona niente: al ritorno si riparte da un audio nuovo.
+                discard();
+                changed(!document.hidden);
+            });
         },
         onBack(pressed) {
             addEventListener("popstate", () => {
